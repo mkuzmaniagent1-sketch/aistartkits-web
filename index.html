@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Start Kits — Practical AI Guides for Every Level</title>
+    <meta name="description" content="Step-by-step AI guides that get you from zero to running in 30 minutes. No fluff, just results.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow {
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold">
+                        <span class="text-white">AI</span>
+                        <span class="gradient-text">Start</span>
+                        <span class="text-white">Kits</span>
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#products" class="text-gray-300 hover:text-white transition">Products</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition">About</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+                </div>
+                <a href="#products" class="bg-gradient-to-r from-primary to-secondary px-6 py-2 rounded-full font-medium hover:opacity-90 transition">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Background Effects -->
+        <div class="absolute inset-0 bg-gray-950">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-float" style="animation-delay: 3s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span class="text-sm text-gray-300">Trusted by 2,000+ developers</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Practical AI Guides<br>
+                <span class="gradient-text">Whatever Your Level</span>
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-10">
+                Whether you've never used AI seriously or you're building production agents — 
+                there's a guide here for exactly where you are right now.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                <a href="#products" class="bg-gradient-to-r from-primary to-secondary px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition glow">
+                    Explore Guides →
+                </a>
+                <a href="#about" class="glass px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/10 transition">
+                    Learn More
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text">2,000+</div>
+                    <div class="text-gray-400 text-sm">Guides Sold</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text">97%</div>
+                    <div class="text-gray-400 text-sm">Cost Reduction</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text">4.9/5</div>
+                    <div class="text-gray-400 text-sm">Rating</div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="text-3xl font-bold gradient-text">30min</div>
+                    <div class="text-gray-400 text-sm">To First Agent</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Choose Your <span class="gradient-text">Kit</span>
+                </h2>
+                <p class="text-xl text-gray-400">Every guide is built to get you real results fast</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Starter -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm font-medium mb-4">
+                        Beginner
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">AI Start Kit — Starter</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$19</div>
+                    <p class="text-gray-400 mb-6">Your first step into real AI. From "I heard about ChatGPT" to having your own AI assistant.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            What AI actually is (no hype)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            ChatGPT vs Claude vs Gemini
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Set up your first AI agent
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Real-world workflows
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=starter" class="block w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 transition font-medium text-center">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- OpenClaw Setup -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-sm font-medium mb-4">
+                        New
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">OpenClaw Setup Guide</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$19</div>
+                    <p class="text-gray-400 mb-6">Your personal AI agent in 30 minutes. 24/7 automation that works while you sleep.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Install on Mac/Windows/Linux
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Connect Telegram, WhatsApp, Discord
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Set up Skills & Cron jobs
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Multi-agent architecture
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=openclaw" class="block w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 transition font-medium text-center">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Pro -->
+                <div class="glass rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-primary to-secondary text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                        MOST POPULAR
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-sm font-medium mb-4">
+                        Pro
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">AI Start Kit — Pro</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$67</div>
+                    <p class="text-gray-400 mb-6">Automate your business with AI. Everything in Starter plus 50+ ready-to-use prompts.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Everything in Starter
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            50+ copy-paste prompt library
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            AI workflow templates
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            30-day email support
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=pro" class="block w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition font-medium text-center">
+                        Get Pro Access
+                    </a>
+                </div>
+
+                <!-- Token Optimization -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-sm font-medium mb-4">
+                        Developer
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Token Optimization Kit</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$47</div>
+                    <p class="text-gray-400 mb-6">Cut AI API costs by 97%. From $150/month to under $10.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Session initialization rules
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Smart model routing
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Prompt caching setup
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Local heartbeat with Ollama
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=token" class="block w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 transition font-medium text-center">
+                        Cut Costs
+                    </a>
+                </div>
+
+                <!-- Security -->
+                <div class="glass rounded-2xl p-8 card-hover">
+                    <div class="inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-sm font-medium mb-4">
+                        Security
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Security Hardening Guide</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$47</div>
+                    <p class="text-gray-400 mb-6">Lock down your AI setup. Post-deployment security with copy-paste prompts.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Pre-hardening security audit
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            API key management
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Rate limiting & budget caps
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Webhook security
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=security" class="block w-full py-3 rounded-xl bg-white/10 hover:bg-white/20 transition font-medium text-center">
+                        Secure Setup
+                    </a>
+                </div>
+
+                <!-- AI Agents Masterclass -->
+                <div class="glass rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-primary to-secondary text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                        NEW
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-sm font-medium mb-4">
+                        Masterclass
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">AI Agents Masterclass</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$67</div>
+                    <p class="text-gray-400 mb-6">Build, deploy & scale intelligent autonomous agents. From concept to production.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Agent architecture fundamentals
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Memory & context management
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Multi-agent systems
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Production deployment strategies
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=agents-masterclass" class="block w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition font-medium text-center">
+                        Get Masterclass Access
+                    </a>
+                </div>
+
+                <!-- Prompt Engineering Bible -->
+                <div class="glass rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-green-500 to-emerald-600 text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                        BESTSELLER
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-sm font-medium mb-4">
+                        Essential
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Prompt Engineering Bible</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$12</div>
+                    <p class="text-gray-400 mb-6">The complete guide to crafting high-performance prompts. 10x your AI results.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Core techniques & patterns
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Chain-of-thought prompting
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            System prompts & role definition
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Build your own prompt library
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=prompt-bible" class="block w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 hover:opacity-90 transition font-medium text-center">
+                        Get the Bible
+                    </a>
+                </div>
+
+                <!-- Local AI Setup Guide -->
+                <div class="glass rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-blue-500 to-cyan-500 text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                        NEW
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-sm font-medium mb-4">
+                        Self-Hosted
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Local AI Setup Guide</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$37</div>
+                    <p class="text-gray-400 mb-6">Run powerful AI models on your own hardware. Complete privacy, zero API costs.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Ollama setup & configuration
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Hardware requirements guide
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Best local LLM models
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            API integration & web UI
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=local-ai" class="block w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 hover:opacity-90 transition font-medium text-center">
+                        Setup Local AI
+                    </a>
+                </div>
+
+                <!-- Business Deployment -->
+                <div class="glass rounded-2xl p-8 card-hover relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-secondary to-accent text-white text-xs font-bold px-4 py-1 rounded-bl-lg">
+                        PREMIUM
+                    </div>
+                    <div class="inline-block px-3 py-1 rounded-full bg-pink-500/20 text-pink-400 text-sm font-medium mb-4">
+                        Advanced
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">AI Business Deployment</h3>
+                    <div class="text-4xl font-bold gradient-text mb-4">$19</div>
+                    <p class="text-gray-400 mb-6">Build an AI-powered business. 250,000 opt-ins. Zero extra headcount.</p>
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Full AI stack (OpenClaw, GHL, Instantly)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Proactive vs reactive AI framework
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            Deploy across marketing, sales, fulfillment
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            ROI framework & cost structure
+                        </li>
+                    </ul>
+                    <a href="/checkout.html?product=business" class="block w-full py-3 rounded-xl bg-gradient-to-r from-secondary to-accent hover:opacity-90 transition font-medium text-center">
+                        Get Premium Access
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                What People Are <span class="gradient-text">Saying</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass rounded-2xl p-8">
+                    <p class="text-gray-300 mb-6">"I went from complete AI beginner to having a working Telegram agent in one afternoon. Worth every penny."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-secondary"></div>
+                        <div>
+                            <div class="font-semibold">Sarah K.</div>
+                            <div class="text-gray-400 text-sm">Freelance Designer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-8">
+                    <p class="text-gray-300 mb-6">"The Token Optimization Kit alone saved me $120/month on API costs. Paid for itself in the first week."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-secondary to-accent"></div>
+                        <div>
+                            <div class="font-semibold">Marcus T.</div>
+                            <div class="text-gray-400 text-sm">Full-Stack Developer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-8">
+                    <p class="text-gray-300 mb-6">"Finally, practical AI guidance that isn't just theory. The Pro Kit transformed how I run my business."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary"></div>
+                        <div>
+                            <div class="font-semibold">Priya M.</div>
+                            <div class="text-gray-400 text-sm">E-commerce Founder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Ready to <span class="gradient-text">Get Started</span>?
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Join 2,000+ developers who are already building with AI. 
+                30-day money-back guarantee.
+            </p>
+            <a href="#products" class="inline-block bg-gradient-to-r from-primary to-secondary px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition glow">
+                Explore All Guides →
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold mb-4 md:mb-0">
+                    <span class="text-white">AI</span>
+                    <span class="gradient-text">Start</span>
+                    <span class="text-white">Kits</span>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2025 AI Start Kits · All rights reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+</body>
+</html>

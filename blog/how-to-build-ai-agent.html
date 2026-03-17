@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Build a 24/7 AI Agent in 30 Minutes (Step-by-Step) | AI Start Kits</title>
+    <meta name="description" content="Learn how to build your own 24/7 AI agent using OpenClaw and Telegram. Complete step-by-step guide for beginners.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0a0a0a; color: #e5e5e5; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .prose h2 { color: #fff; font-size: 1.875rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem; }
+        .prose h3 { color: #d4d4d4; font-size: 1.5rem; font-weight: 600; margin-top: 2rem; margin-bottom: 0.75rem; }
+        .prose p { margin-bottom: 1.25rem; line-height: 1.75; color: #a3a3a3; }
+        .prose ul { margin-left: 1.5rem; margin-bottom: 1.25rem; list-style-type: disc; }
+        .prose li { margin-bottom: 0.5rem; color: #a3a3a3; }
+        .prose code { background: #262626; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-family: monospace; color: #d4d4d4; }
+        .prose pre { background: #171717; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; margin-bottom: 1.25rem; }
+        .prose pre code { background: transparent; padding: 0; }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="text-2xl font-bold">
+                    <span class="text-white">AI</span>
+                    <span class="gradient-text">Start</span>
+                    <span class="text-white">Kits</span>
+                </a>
+                <a href="/blog" class="text-gray-300 hover:text-white transition">Blog</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article -->
+    <article class="pt-24 pb-16">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <header class="mb-12">
+                <div class="flex items-center gap-2 text-sm text-gray-400 mb-4">
+                    <span>Tutorial</span>
+                    <span>•</span>
+                    <span>March 17, 2025</span>
+                    <span>•</span>
+                    <span>8 min read</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                    How to Build a 24/7 AI Agent in 30 Minutes (Step-by-Step)
+                </h1>
+                <p class="text-xl text-gray-400">
+                    Learn how to create your own AI assistant that works while you sleep. 
+                    No coding experience required.
+                </p>
+            </header>
+
+            <!-- Content -->
+            <div class="prose prose-invert max-w-none">
+                <p>
+                    Imagine having a personal assistant that never sleeps, never takes a break, and is always ready to help. 
+                    That's exactly what a 24/7 AI agent can do for you. In this guide, I'll show you how to build one in just 30 minutes 
+                    using OpenClaw and Telegram.
+                </p>
+
+                <h2>What You'll Build</h2>
+                <p>By the end of this tutorial, you'll have:</p>
+                <ul>
+                    <li>A Telegram bot that responds to your messages 24/7</li>
+                    <li>An AI agent that remembers your conversations</li>
+                    <li>The ability to automate daily tasks</li>
+                    <li>A system that can send you scheduled updates</li>
+                </ul>
+
+                <h2>What You Need</h2>
+                <ul>
+                    <li>A computer (Mac, Windows, or Linux)</li>
+                    <li>Telegram app on your phone</li>
+                    <li>About 30 minutes of focused time</li>
+                    <li><strong>No coding experience required</strong></li>
+                </ul>
+
+                <h2>Step 1: Create Your Telegram Bot</h2>
+                <p>First, we need to create a bot on Telegram that will be our interface to the AI.</p>
+                
+                <h3>1.1 Find BotFather</h3>
+                <p>Open Telegram and search for "@BotFather". This is Telegram's official bot for creating other bots. Click on it and press "Start".</p>
+
+                <h3>1.2 Create Your Bot</h3>
+                <p>Send these commands to BotFather:</p>
+                <ol>
+                    <li>Type <code>/newbot</code> and press enter</li>
+                    <li>Choose a name (e.g., "My AI Assistant")</li>
+                    <li>Choose a username (must end in 'bot', e.g., 'myaiassistant_bot')</li>
+                </ol>
+
+                <p>BotFather will give you an API token. <strong>Save this somewhere safe</strong> — you'll need it in the next step.</p>
+
+                <div class="glass rounded-lg p-6 my-8">
+                    <p class="text-yellow-400 font-semibold mb-2">⚠️ Important</p>
+                    <p class="text-gray-300">Never share your API token with anyone. Treat it like a password. Anyone with this token can control your bot.</p>
+                </div>
+
+                <h2>Step 2: Install OpenClaw</h2>
+                <p>OpenClaw is the engine that powers your AI agent. It connects your Telegram bot to AI models and adds automation capabilities.</p>
+
+                <h3>For Mac:</h3>
+                <pre><code># Install Homebrew (if not installed)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Install Node.js
+brew install node
+
+# Install OpenClaw
+npm install -g openclaw
+
+# Verify installation
+openclaw --version</code></pre>
+
+                <h3>For Windows:</h3>
+                <ol>
+                    <li>Download Node.js from <a href="https://nodejs.org" class="text-indigo-400">nodejs.org</a></li>
+                    <li>Run the installer</li>
+                    <li>Open Command Prompt and run: <code>npm install -g openclaw</code></li>
+                </ol>
+
+                <h3>For Linux:</h3>
+                <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install nodejs npm
+sudo npm install -g openclaw</code></pre>
+
+                <h2>Step 3: Configure Your Agent</h2>
+                <p>Now let's set up your AI agent.</p>
+
+                <h3>3.1 Create Workspace</h3>
+                <pre><code>mkdir ~/openclaw-workspace
+cd ~/openclaw-workspace
+openclaw init</code></pre>
+
+                <p>This will create a configuration file. You'll need to add:</p>
+                <ul>
+                    <li>Your Telegram bot token (from Step 1)</li>
+                    <li>An AI API key (from OpenAI or Anthropic)</li>
+                </ul>
+
+                <h3>3.2 Get AI API Key</h3>
+                <p>You have two main options:</p>
+                <ul>
+                    <li><strong>OpenAI:</strong> Go to <a href="https://platform.openai.com" class="text-indigo-400">platform.openai.com</a> → API keys</li>
+                    <li><strong>Anthropic (Claude):</strong> Go to <a href="https://console.anthropic.com" class="text-indigo-400">console.anthropic.com</a> → API keys</li>
+                </ul>
+
+                <p>I recommend starting with Anthropic's Claude — it's more reliable and has better context understanding.</p>
+
+                <h2>Step 4: Start Your Agent</h2>
+                <p>Once everything is configured, start your agent:</p>
+
+                <pre><code>openclaw start</code></pre>
+
+                <p>You should see a message saying your agent is running. Now open Telegram, find your bot, and send it a message!</p>
+
+                <h2>Step 5: Test Your Agent</h2>
+                <p>Try these commands:</p>
+                <ul>
+                    <li><code>Hello!</code> — Your agent should respond</li>
+                    <li><code>Remember that my favorite color is blue</code> — Tests memory</li>
+                    <li><code>What's the weather like?</code> — Tests skills (if configured)</li>
+                </ul>
+
+                <h2>What Can You Do Now?</h2>
+                <p>Your AI agent can now:</p>
+                <ul>
+                    <li>Answer questions 24/7</li>
+                    <li>Remember information about you</li>
+                    <li>Help with writing and editing</li>
+                    <li>Research topics and summarize them</li>
+                    <li>Set up scheduled tasks (like daily briefings)</li>
+                </ul>
+
+                <h2>Next Steps</h2>
+                <p>Want to do more with your AI agent? Check out these guides:</p>
+                <ul>
+                    <li><a href="/checkout?product=openclaw" class="text-indigo-400">OpenClaw Complete Setup Guide</a> — Advanced configuration</li>
+                    <li><a href="/checkout?product=pro" class="text-indigo-400">AI Start Kit — Pro</a> — 50+ automation workflows</li>
+                    <li><a href="/checkout?product=token" class="text-indigo-400">Token Optimization Kit</a> — Cut API costs by 97%</li>
+                </ul>
+
+                <h2>Common Issues</h2>
+                <h3>"Command not found: openclaw"</h3>
+                <p>Try restarting your terminal, or run: <code>npm install -g openclaw</code> again.</p>
+
+                <h3>"Bot not responding"</h3>
+                <p>Check that:</p>
+                <ul>
+                    <li>Your bot token is correct</li>
+                    <li>You started the bot with <code>openclaw start</code></li>
+                    <li>Your API key is valid</li>
+                </ul>
+
+                <h3>"API rate limit exceeded"</h3>
+                <p>You might be using the free tier. Consider upgrading or implementing <a href="/checkout?product=token" class="text-indigo-400">cost optimization</a>.</p>
+
+                <h2>Conclusion</h2>
+                <p>
+                    Congratulations! You now have a 24/7 AI assistant that can help you with tasks, answer questions, 
+                    and even automate parts of your workflow. The best part? It's completely private and runs on your own machine.
+                </p>
+                <p>
+                    If you found this guide helpful, consider sharing it with others who might benefit from having their own AI agent. 
+                    And if you want to take your AI automation to the next level, check out our <a href="/#products" class="text-indigo-400">premium guides</a>.
+                </p>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-12 p-8 glass rounded-2xl text-center">
+                <h3 class="text-2xl font-bold text-white mb-4">Ready to Go Deeper?</h3>
+                <p class="text-gray-400 mb-6">
+                    Get the complete OpenClaw Setup Guide with advanced features, 
+                    automation workflows, and expert tips.
+                </p>
+                <a href="/checkout?product=openclaw" class="inline-block bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-4 rounded-full font-semibold hover:opacity-90 transition">
+                    Get the Complete Guide →
+                </a>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold mb-4 md:mb-0">
+                    <span class="text-white">AI</span>
+                    <span class="gradient-text">Start</span>
+                    <span class="text-white">Kits</span>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2025 AI Start Kits · All rights reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

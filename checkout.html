@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AI Start Kits</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0a0a0a; color: white; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #card-element {
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #1a1a1a;
+        }
+        .spinner {
+            border: 3px solid rgba(255,255,255,0.1);
+            border-left-color: #6366f1;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold mb-2">
+                <span class="text-white">AI</span>
+                <span class="gradient-text">Start</span>
+                <span class="text-white">Kits</span>
+            </h1>
+            <p class="text-gray-400">Complete your purchase</p>
+        </div>
+
+        <div class="glass rounded-2xl p-8">
+            <div id="product-info" class="mb-6 pb-6 border-b border-gray-800">
+                <h2 id="product-name" class="text-xl font-semibold mb-2">Loading...</h2>
+                <p id="product-price" class="text-3xl font-bold gradient-text">$0</p>
+            </div>
+
+            <form id="payment-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Email (for delivery)</label>
+                    <input type="email" id="email" required 
+                        class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-800 text-white focus:outline-none focus:border-indigo-500"
+                        placeholder="you@example.com">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Card Details</label>
+                    <div id="card-element"></div>
+                    <div id="card-errors" class="text-red-400 text-sm mt-2"></div>
+                </div>
+
+                <button type="submit" id="submit-button"
+                    class="w-full py-4 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:opacity-90 transition flex items-center justify-center gap-2">
+                    <span id="button-text">Complete Purchase</span>
+                    <div id="spinner" class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <div id="success-message" class="hidden text-center py-8">
+                <div class="text-5xl mb-4">🎉</div>
+                <h3 class="text-2xl font-bold mb-2">Thank You!</h3>
+                <p class="text-gray-400 mb-4">Your guide is on its way to your inbox.</p>
+                <a href="/" class="text-indigo-400 hover:text-indigo-300">← Back to home</a>
+            </div>
+
+            <div class="mt-6 text-center text-sm text-gray-500">
+                <p>🔒 Secure payment by Stripe</p>
+                <p class="mt-1">30-day money-back guarantee</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product database
+        const products = {
+            'starter': { name: 'AI Start Kit — Starter', price: '$9', amount: 900 },
+            'openclaw': { name: 'OpenClaw Setup Guide', price: '$9', amount: 900 },
+            'pro': { name: 'AI Start Kit — Pro', price: '$67', amount: 6700 },
+            'token': { name: 'Token Optimization Kit', price: '$12', amount: 1200 },
+            'security': { name: 'Security Hardening Guide', price: '$12', amount: 1200 },
+            'agents-masterclass': { name: 'AI Agents Masterclass', price: '$15', amount: 1500 },
+            'prompt-bible': { name: 'Prompt Engineering Bible', price: '$12', amount: 1200 },
+            'local-ai': { name: 'Local AI Setup Guide', price: '$9', amount: 900 },
+            'business': { name: 'AI Business Deployment', price: '$19', amount: 1900 }
+        };
+
+        // Get product from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('product') || 'starter';
+        const product = products[productId] || products['starter'];
+
+        // Update UI
+        document.getElementById('product-name').textContent = product.name;
+        document.getElementById('product-price').textContent = product.price;
+
+        // Initialize Stripe (LIVE KEY)
+        const stripe = Stripe('pk_live_51T7KNqHLlhhIMisonIn8KV8eGHAr0EoVegGuNXFzv5tgRRSLPo4SByXt2osgEBin6d7jq6p29n5YI4HjCOdVRz1F00v7Tk1Z3j');
+        const elements = stripe.elements();
+        
+        const cardElement = elements.create('card', {
+            style: {
+                base: {
+                    fontSize: '16px',
+                    color: '#ffffff',
+                    '::placeholder': { color: '#666' }
+                }
+            }
+        });
+        cardElement.mount('#card-element');
+
+        // Handle errors
+        cardElement.on('change', (event) => {
+            const errorDiv = document.getElementById('card-errors');
+            errorDiv.textContent = event.error ? event.error.message : '';
+        });
+
+        // Handle form submission
+        const form = document.getElementById('payment-form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitButton = document.getElementById('submit-button');
+            const buttonText = document.getElementById('button-text');
+            const spinner = document.getElementById('spinner');
+            const email = document.getElementById('email').value;
+
+            // Show loading
+            submitButton.disabled = true;
+            buttonText.textContent = 'Processing...';
+            spinner.classList.remove('hidden');
+
+            try {
+                // Create payment intent
+                const response = await fetch('/api/create-payment-intent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId, email })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                // Confirm card payment
+                const result = await stripe.confirmCardPayment(data.clientSecret, {
+                    payment_method: {
+                        card: cardElement,
+                        billing_details: { email: email }
+                    }
+                });
+
+                if (result.error) {
+                    throw new Error(result.error.message);
+                }
+
+                // Show success
+                form.classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+
+            } catch (error) {
+                document.getElementById('card-errors').textContent = error.message;
+                submitButton.disabled = false;
+                buttonText.textContent = 'Complete Purchase';
+                spinner.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

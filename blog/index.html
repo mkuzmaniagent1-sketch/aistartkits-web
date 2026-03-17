@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - AI Start Kits</title>
+    <meta name="description" content="Learn AI automation, cost optimization, and practical guides for building with AI.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #0a0a0a; color: white; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="text-2xl font-bold">
+                    <span class="text-white">AI</span>
+                    <span class="gradient-text">Start</span>
+                    <span class="text-white">Kits</span>
+                </a>
+                <div class="flex items-center gap-8">
+                    <a href="/blog" class="text-gray-300 hover:text-white transition">Blog</a>
+                    <a href="/#products" class="text-gray-300 hover:text-white transition">Products</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                AI <span class="gradient-text">Blog</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Practical guides, tutorials, and insights for building with AI. 
+                No fluff, just results.
+            </p>
+        </div>
+    </header>
+
+    <!-- Blog Posts -->
+    <section class="pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Post 1 -->
+                <article class="glass rounded-2xl overflow-hidden hover:opacity-90 transition">
+                    <a href="/blog/how-to-build-ai-agent.html">
+                        <div class="h-48 bg-gradient-to-br from-indigo-500/20 to-purple-500/20"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-sm text-gray-400 mb-3">
+                                <span>Tutorial</span>
+                                <span>•</span>
+                                <span>8 min read</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3 hover:text-indigo-400 transition">
+                                How to Build a 24/7 AI Agent in 30 Minutes
+                            </h2>
+                            <p class="text-gray-400">
+                                Learn how to create your own AI assistant that works while you sleep. 
+                                No coding experience required.
+                            </p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="glass rounded-2xl overflow-hidden hover:opacity-90 transition">
+                    <a href="/blog/how-to-cut-ai-costs.html">
+                        <div class="h-48 bg-gradient-to-br from-green-500/20 to-teal-500/20"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-sm text-gray-400 mb-3">
+                                <span>Case Study</span>
+                                <span>•</span>
+                                <span>6 min read</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3 hover:text-green-400 transition">
+                                How I Cut My AI API Costs by 97%
+                            </h2>
+                            <p class="text-gray-400">
+                                From $150/month to $8/month. Real strategies that work without losing quality.
+                            </p>
+                        </div>
+                    </a>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="glass rounded-2xl overflow-hidden hover:opacity-90 transition">
+                    <div class="h-48 bg-gradient-to-br from-orange-500/20 to-red-500/20"></div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 text-sm text-gray-400 mb-3">
+                            <span>Guide</span>
+                            <span>•</span>
+                            <span>10 min read</span>
+                        </div>
+                        <h2 class="text-xl font-bold mb-3">
+                            AI for Beginners: Complete Starter Guide
+                        </h2>
+                        <p class="text-gray-400">
+                            Everything you need to know to start using AI effectively in your work.
+                        </p>
+                        <p class="text-gray-500 text-sm mt-4">Coming soon...</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-2xl font-bold mb-4 md:mb-0">
+                    <span class="text-white">AI</span>
+                    <span class="gradient-text">Start</span>
+                    <span class="text-white">Kits</span>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    © 2025 AI Start Kits · All rights reserved
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
