@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVIDIA NemoClaw: Step-by-Step Setup Guide (2026) - AI Start Kits</title>
+    <meta name="description" content="Complete guide to installing and configuring NVIDIA NemoClaw. Deploy secure AI agents with one command. Updated for 2025.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                        nvidia: '#76b900',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nvidia-text {
+            color: #76b900;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .code-block {
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Monaco', 'Consolas', monospace;
+            overflow-x: auto;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold">
+                        <span class="text-white">AI</span>
+                        <span class="gradient-text">Start</span>
+                        <span class="text-white">Kits</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="blog.html" class="text-white transition">Blog</a>
+                    <a href="index.html#products" class="text-gray-300 hover:text-white transition">Products</a>
+                    <a href="index.html#about" class="text-gray-300 hover:text-white transition">About</a>
+                    <a href="index.html#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+                </div>
+                <a href="index.html#products" class="bg-gradient-to-r from-primary to-secondary px-6 py-2 rounded-full font-medium hover:opacity-90 transition">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-12">
+        <div class="absolute inset-0 bg-gray-950">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-nvidia/20 rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <span class="inline-block px-4 py-2 rounded-full glass text-nvidia text-sm font-bold mb-4">🔥 TRENDING 2026</span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    NVIDIA <span class="nvidia-text">NemoClaw</span><br>
+                    <span class="gradient-text">Step-by-Step Setup</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Deploy secure, always-on AI assistants with one command. The ultimate guide to NVIDIA's newest AI framework.
+                </p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <span class="px-4 py-2 rounded-full glass text-sm">Open Source</span>
+                    <span class="px-4 py-2 rounded-full glass text-sm">NVIDIA Powered</span>
+                    <span class="px-4 py-2 rounded-full glass text-sm">Early Preview</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Install Banner -->
+    <section class="relative py-8 bg-gradient-to-r from-gray-900 to-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-2xl p-6 text-center">
+                <p class="text-gray-400 mb-2">Quick Install (One Command)</p>
+                <div class="code-block text-nvidia text-lg">
+                    curl -fsSL https://nvidia.com/nemoclaw.sh | bash && nemoclaw onboard
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step-by-Step Guide -->
+    <article class="relative py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16">
+                Complete <span class="gradient-text">Setup Guide</span>
+            </h2>
+
+            <!-- Step 1 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">1</div>
+                    <h3 class="text-2xl font-bold">System Requirements</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Before installing NemoClaw, ensure your system meets these requirements:</p>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>✅ Linux, macOS, or WSL on Windows</li>
+                        <li>✅ 4GB RAM minimum (8GB recommended)</li>
+                        <li>✅ NVIDIA GPU (optional but recommended for local models)</li>
+                        <li>✅ Internet connection</li>
+                        <li>✅ curl installed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">2</div>
+                    <h3 class="text-2xl font-bold">Install NemoClaw</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Open your terminal and run the installation command:</p>
+                    <div class="code-block text-nvidia mb-4">
+                        curl -fsSL https://nvidia.com/nemoclaw.sh | bash
+                    </div>
+                    <p class="text-gray-300">This will download and install NemoClaw along with NVIDIA OpenShell and required dependencies.</p>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">3</div>
+                    <h3 class="text-2xl font-bold">Initial Setup</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Run the onboarding wizard to configure your first agent:</p>
+                    <div class="code-block text-nvidia mb-4">
+                        nemoclaw onboard
+                    </div>
+                    <p class="text-gray-300">The wizard will guide you through:</p>
+                    <ul class="space-y-2 text-gray-300 mt-2">
+                        <li>• Setting up your workspace</li>
+                        <li>• Configuring security policies</li>
+                        <li>• Choosing AI models (local or cloud)</li>
+                        <li>• Setting up your first agent</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">4</div>
+                    <h3 class="text-2xl font-bold">Configure Security Guardrails</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">NemoClaw uses NVIDIA OpenShell for security. Configure your guardrails:</p>
+                    <div class="code-block text-gray-300 mb-4">
+                        # Edit security configuration
+                        nano ~/.nemoclaw/security.yaml
+                    </div>
+                    <p class="text-gray-300">Set policies for:</p>
+                    <ul class="space-y-2 text-gray-300 mt-2">
+                        <li>• Data handling rules</li>
+                        <li>• API access controls</li>
+                        <li>• Privacy settings</li>
+                        <li>• Agent behavior limits</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">5</div>
+                    <h3 class="text-2xl font-bold">Choose Your AI Model</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">NemoClaw supports multiple models:</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="glass rounded-xl p-4">
+                            <h4 class="font-bold text-nvidia mb-2">Local (Private)</h4>
+                            <p class="text-sm text-gray-400">NVIDIA Nemotron<br>Llama 3<br>Mistral</p>
+                        </div>
+                        <div class="glass rounded-xl p-4">
+                            <h4 class="font-bold text-primary mb-2">Cloud (Powerful)</h4>
+                            <p class="text-sm text-gray-400">GPT-4<br>Claude 3<br>Gemini</p>
+                        </div>
+                    </div>
+                    <div class="code-block text-nvidia mt-4">
+                        nemoclaw models list
+                        nemoclaw models select nemotron-local
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">6</div>
+                    <h3 class="text-2xl font-bold">Create Your First Agent</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Create a basic AI assistant:</p>
+                    <div class="code-block text-gray-300 mb-4">
+                        nemoclaw agents create my-assistant
+                    </div>
+                    <p class="text-gray-300">Configure your agent with skills:</p>
+                    <div class="code-block text-gray-300">
+                        nemoclaw skills add my-assistant email
+                        nemoclaw skills add my-assistant calendar
+                        nemoclaw skills add my-assistant search
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">7</div>
+                    <h3 class="text-2xl font-bold">Connect Messaging Platforms</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Connect your agent to Telegram, Discord, or Slack:</p>
+                    <div class="code-block text-gray-300 mb-4">
+                        # Telegram
+                        nemoclaw connect telegram --bot-token YOUR_TOKEN
+                        
+                        # Discord
+                        nemoclaw connect discord --token YOUR_TOKEN
+                        
+                        # Slack
+                        nemoclaw connect slack --token YOUR_TOKEN
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">8</div>
+                    <h3 class="text-2xl font-bold">Start Your Agent</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Launch your AI assistant:</p>
+                    <div class="code-block text-nvidia mb-4">
+                        nemoclaw start my-assistant
+                    </div>
+                    <p class="text-gray-300">Your agent is now running 24/7, secured by NVIDIA OpenShell!</p>
+                </div>
+            </div>
+
+            <!-- Step 9 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">9</div>
+                    <h3 class="text-2xl font-bold">Monitor & Optimize</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Track your agent's performance:</p>
+                    <div class="code-block text-gray-300 mb-4">
+                        nemoclaw status
+                        nemoclaw logs my-assistant
+                        nemoclaw metrics
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 10 -->
+            <div class="mb-12">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="step-number">10</div>
+                    <h3 class="text-2xl font-bold">Join the Community</h3>
+                </div>
+                <div class="glass rounded-2xl p-6 ml-14">
+                    <p class="text-gray-300 mb-4">Connect with other NemoClaw users:</p>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>🔗 <a href="#" class="text-nvidia hover:underline">NVIDIA Discord</a></li>
+                        <li>🔗 <a href="#" class="text-nvidia hover:underline">GitHub Repository</a></li>
+                        <li>🔗 <a href="#" class="text-nvidia hover:underline">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="glass rounded-2xl p-8 mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center">Why NemoClaw?</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🔒</div>
+                        <h4 class="font-bold text-nvidia mb-2">Secure by Default</h4>
+                        <p class="text-sm text-gray-400">NVIDIA OpenShell enforces privacy and security guardrails</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">⚡</div>
+                        <h4 class="font-bold text-nvidia mb-2">One Command Install</h4>
+                        <p class="text-sm text-gray-400">Deploy in minutes, not hours</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🤖</div>
+                        <h4 class="font-bold text-nvidia mb-2">Local AI Models</h4>
+                        <p class="text-sm text-gray-400">Run Nemotron locally for privacy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="glass rounded-2xl p-8 text-center">
+                <h3 class="text-2xl font-bold mb-4">Ready to Deploy Your First NemoClaw Agent?</h3>
+                <p class="text-gray-400 mb-6">Get our complete NemoClaw Mastery Guide with advanced configurations, troubleshooting, and real-world examples.</p>
+                <a href="checkout.html?product=nemoclaw" class="inline-block bg-gradient-to-r from-nvidia to-green-600 px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition">
+                    Get NemoClaw Guide →
+                </a>
+                <p class="text-sm text-gray-500 mt-4">$19 · Instant Download · 30-Day Guarantee</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-500">© 2026 AI Start Kits. Not affiliated with NVIDIA. NemoClaw is a trademark of NVIDIA.</p>
+        </div>
+    </footer>
+</body>
+</html>

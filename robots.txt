@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aistartkits.com/sitemap.xml
+
+# Allow all search engines to crawl everything
+Disallow: /checkout.html?*
+
+# Block admin or private areas if they exist
+# Disallow: /admin/
+# Disallow: /private/

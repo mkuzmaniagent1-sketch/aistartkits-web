@@ -38,10 +38,26 @@ export default async function handler(req, res) {
 
     const downloadLink = pdfLinks[productId] || pdfLinks['starter'];
 
-    // TODO: Send email with download link
-    // Using SendGrid, Resend, or similar service
-    console.log(`Payment succeeded for ${email}. Product: ${productId}`);
-    console.log(`Download link: ${downloadLink}`);
+    // Send email with download link
+    try {
+      const emailResponse = await fetch(`${process.env.VERCEL_URL || 'https://aistartkits.com'}/api/send-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email,
+          productId: productId,
+          productName: paymentIntent.metadata.productName || 'AI Guide'
+        })
+      });
+      
+      if (emailResponse.ok) {
+        console.log(`Email sent successfully to ${email}`);
+      } else {
+        console.error('Failed to send email:', await emailResponse.text());
+      }
+    } catch (emailError) {
+      console.error('Error sending email:', emailError);
+    }
   }
 
   res.status(200).json({ received: true });

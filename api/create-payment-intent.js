@@ -11,14 +11,24 @@ export default async function handler(req, res) {
   try {
     const { productId, email } = req.body;
 
-    // Product prices (in cents)
+    // Product prices (in cents) - UPDATED 2026
     const prices = {
-      'starter': 1900,
-      'openclaw': 1900,
-      'pro': 5700,
-      'token': 4700,
-      'security': 4700,
-      'business': 9900
+      'starter': 900,           // $9
+      'openclaw': 900,          // $9
+      'pro': 6700,              // $67
+      'token': 1200,            // $12
+      'security': 1200,         // $12
+      'business': 1900,         // $19
+      'agents-masterclass': 1500,      // $15
+      'prompt-bible': 1200,            // $12
+      'local-ai': 900,                 // $9
+      'communication-mastery': 1500,   // $15
+      'voice-agent': 1900,             // $19
+      'email-assistant': 1200,         // $12
+      'visual-masterclass': 1900,      // $19
+      'video-youtube': 1700,           // $17
+      'self-documentation': 1400,      // $14
+      'nemoclaw': 1900                 // $19
     };
 
     const amount = prices[productId] || 1900;
