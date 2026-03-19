@@ -1,6 +1,9 @@
 {
   "name": "aistartkits",
   "version": "1.0.0",
+  "scripts": {
+    "build": "mkdir -p dist && cp -r *.html *.svg *.xml *.txt blog products downloads content public api dist/ 2>/dev/null || true"
+  },
   "dependencies": {
     "stripe": "^14.0.0",
     "resend": "^3.0.0"
