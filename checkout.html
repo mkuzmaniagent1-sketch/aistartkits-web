@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - AI Start Kits</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
     <script src="https://js.stripe.com/v3/"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -37,7 +39,23 @@
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex items-center justify-center p-4 bg-gray-950">
+    <!-- Mobile menu button -->
+    <button id="mobile-menu-btn" class="fixed top-4 right-4 z-50 p-2 text-white bg-gray-800 rounded-lg">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
+    <!-- Mobile menu div -->
+    <div id="mobile-menu" class="hidden fixed top-16 right-4 w-48 bg-gray-900 border border-gray-800 rounded-lg z-50">
+        <div class="px-4 py-4 space-y-3">
+            <a href="nemoclaw-guide.html" class="block text-green-400 font-semibold text-sm">🔥 NemoClaw</a>
+            <a href="blog.html" class="block text-gray-300 hover:text-white text-sm">Blog</a>
+            <a href="index.html#products" class="block text-gray-300 hover:text-white text-sm">Products</a>
+            <a href="index.html#about" class="block text-gray-300 hover:text-white text-sm">About</a>
+            <a href="index.html#contact" class="block text-gray-300 hover:text-white text-sm">Contact</a>
+        </div>
+    </div>
     <div class="max-w-md w-full">
         <div class="text-center mb-8">
             <h1 class="text-3xl font-bold mb-2">
@@ -106,7 +124,11 @@
             'email-assistant': { name: 'AI Email Assistant', price: '$12', amount: 1200 },
             'visual-masterclass': { name: 'OpenClaw Visual Masterclass', price: '$19', amount: 1900 },
             'video-youtube': { name: 'AI Video & YouTube', price: '$17', amount: 1700 },
-            'self-documentation': { name: 'AI Self-Documentation', price: '$14', amount: 1400 }
+            'self-documentation': { name: 'AI Self-Documentation', price: '$14', amount: 1400 },
+            'ai-for-beginners': { name: 'AI for Beginners', price: '$9.99', amount: 999 },
+            'nemoclaw-guide': { name: 'NemoClaw Guide', price: '$19', amount: 1900 },
+            'ai-email-assistant': { name: 'AI Email Assistant', price: '$15', amount: 1500 },
+            'local-ai-setup': { name: 'Local AI Setup', price: '$12', amount: 1200 }
         };
 
         // Get product from URL
@@ -190,6 +212,11 @@
                 buttonText.textContent = 'Complete Purchase';
                 spinner.classList.add('hidden');
             }
+        });
+    </script>
+    <script>
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         });
     </script>
 </body>
